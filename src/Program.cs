@@ -7,6 +7,8 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Z-Cinéma für Windows 11")]
+[assembly: System.Reflection.AssemblyProduct("ZCinema-Win11")]
+[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2027 michaelgz77-dot")]
 [assembly: System.Reflection.AssemblyDescription("Gerätebezogener Wechsel zwischen Microsoft USB-Audio und dem vorhandenen SRS-Paket")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
 

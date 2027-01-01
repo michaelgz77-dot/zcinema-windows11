@@ -1,0 +1,37 @@
+name: Windows build and tests
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test x64
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile from source, run offline tests and package
+        shell: pwsh
+        run: ./ci/build.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'zcinema')
+
+      - name: Upload unsigned Windows build
+        if: github.event_name != 'pull_request'
+        id: upload-unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ZCinema-Win11-x64-unsigned-${{ github.sha }}
+          path: ${{ runner.temp }}/zcinema/package/
+          if-no-files-found: error
+          retention-days: 30

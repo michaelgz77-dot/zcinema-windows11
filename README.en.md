@@ -2,6 +2,8 @@
 
 [Deutsche Anleitung](README.md) · [Free download for Windows 11 x64](https://github.com/michaelgz77-dot/zcinema-windows11/releases/latest) · [Report a problem](https://github.com/michaelgz77-dot/zcinema-windows11/issues)
 
+[![Windows build and tests](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) · [MIT License](LICENSE) · [Code signing policy](CODE_SIGNING.md)
+
 **ZCinema-Win11** checks whether Windows is still loading the legacy SRS filter for your Z-Cinéma. If needed, it switches just the speaker system to Microsoft's built-in USB Audio driver. The Logitech application stays installed. The utility does not change Windows security settings.
 
 On one Windows 11 25H2 x64 PC, the owner confirmed music playback, volume, bass, treble and remote control after the switch and a further restart with Memory Integrity running. The proprietary SRS TruSurround HD effect was not independently verified. Results may vary.
@@ -37,7 +39,13 @@ Windows may still flag `ZCinema_SRS_amd64.sys` in the driver store. On the test 
 
 **Zurück zum SRS-Treiber** (restore SRS) requires both installed packages, the verified backup, a completed switch and Memory Integrity already off. Windows may refuse to load the old filter, which is incompatible with Memory Integrity. The utility cannot reinstall deleted packages from the backup.
 
+## Remove the utility
+
+Close the program and delete the extracted application folder. This leaves the driver selection in place. Keep the driver backup you made in a separate location.
+
 ## Build and test
+
+[GitHub Actions](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) compiles the source in a new directory and runs the offline tests. Unsigned test packages include their own checksum. The EXE and checksum in the repository root are from the original 1.0.0 download. See the [Code signing policy](CODE_SIGNING.md) for release approval and privacy details.
 
 `build.cmd` uses the Windows .NET Framework x64 compiler and replaces the local executable. Build in a separate copy to keep the distributed file. A local build may have a different hash.
 
@@ -54,4 +62,6 @@ See [Microsoft USB Audio](https://learn.microsoft.com/en-us/windows-hardware/dri
 
 ## License and support
 
-Everyone may download and use the utility free of charge. This notice does not grant additional rights to modify or redistribute the project. This is an independent project unaffiliated with Logitech, SRS or Microsoft. It does not distribute their drivers or software. Remove personal paths, device instance IDs and account information before posting reports.
+ZCinema-Win11, including version 1.0.0, is available under the [MIT License](LICENSE). You may use, modify and redistribute it free of charge, including for commercial purposes. Include the full license and copyright notice when redistributing it. This grant supersedes the earlier usage notice in the original ZIP archive.
+
+This project is independent of Logitech, SRS and Microsoft. The license covers this project only. No third-party drivers or vendor software are distributed. Remove personal paths, device instance IDs and account information before posting reports.
