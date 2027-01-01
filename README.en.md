@@ -11,8 +11,8 @@ On one Windows 11 25H2 x64 PC, the owner confirmed music playback, volume, bass,
 ## Before you start
 
 - Connect **one** Z-Cinéma via USB. The supported audio interface is `USB\VID_046D&PID_0A0F&MI_00`. This release is for x64. Other models and ARM64 have not been tested.
-- Download `ZCinema-Win11-v1.0.0-x64.zip` from **Releases** and extract it to a separate folder. You can also build the program from source.
-- The executable is **unsigned**. Compare its SHA-256 hash with [SHA256SUMS.txt](SHA256SUMS.txt). Stop if the hash differs. Keep your security protections enabled.
+- Under **Releases → Assets**, download `ZCinema-Win11-v<VERSION>-x64.zip`. Compare the ZIP's SHA-256 hash with the `.zip.sha256` file on the release page. Extract it to a separate folder and compare the EXE's hash with `SHA256SUMS.txt` inside that ZIP. Stop if either hash differs.
+- **Version 1.0.0 is unsigned.** See its [original checksum](https://github.com/michaelgz77-dot/zcinema-windows11/blob/v1.0.0/SHA256SUMS.txt). For releases marked as signed, check **Properties → Digital Signatures → Details** for a valid signature from **SignPath Foundation**. Stop if the signature is missing or invalid. Keep your security protections enabled.
 - Run `ZCinema-Win11.exe` as a normal user. The interface is in German. Select **Still prüfen** (silent test). It sends silent audio only to the Z-Cinéma.
 
 | German status | What to do |
@@ -45,7 +45,7 @@ Close the program and delete the extracted application folder. This leaves the d
 
 ## Build and test
 
-[GitHub Actions](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) compiles the source in a new directory and runs the offline tests. Unsigned test packages include their own checksum. The EXE and checksum in the repository root are from the original 1.0.0 download. See the [Code signing policy](CODE_SIGNING.md) for release approval and privacy details.
+[GitHub Actions](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) compiles the source in a new directory and runs the offline tests. Unsigned test packages include their own checksum. For normal use, download the ZIP under **Releases**. See the [Code signing policy](CODE_SIGNING.md) for approval and privacy details and the [maintainer guide in German](https://github.com/michaelgz77-dot/zcinema-windows11/blob/main/RELEASE.md) for signing instructions.
 
 `build.cmd` uses the Windows .NET Framework x64 compiler and replaces the local executable. Build in a separate copy to keep the distributed file. A local build may have a different hash.
 

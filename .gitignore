@@ -15,7 +15,7 @@
 *.dmp
 *.pdb
 *.exe
-!/ZCinema-Win11.exe
+/SHA256SUMS.txt
 Sicherung*/
 Driver/
 bin/

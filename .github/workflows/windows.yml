@@ -26,6 +26,13 @@ jobs:
         shell: pwsh
         run: ./ci/build.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'zcinema')
 
+      - name: Check packaging and rejection of unsigned releases
+        shell: pwsh
+        run: |
+          $exe = "$env:RUNNER_TEMP/zcinema/ZCinema-Win11.exe"
+          $version = ([version](Get-Item -LiteralPath $exe).VersionInfo.FileVersion).ToString(3)
+          ./ci/test-release.ps1 -UnsignedExe $exe -Version $version -OutputDirectory "$env:RUNNER_TEMP/preview"
+
       - name: Upload unsigned Windows build
         if: github.event_name != 'pull_request'
         id: upload-unsigned

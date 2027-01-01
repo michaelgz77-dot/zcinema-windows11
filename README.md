@@ -11,8 +11,8 @@ Auf einem Testsystem mit Windows 11 25H2 x64 funktionierten Musik, Lautstärke, 
 ## Vor dem Start
 
 - Schließe **genau eine** Z-Cinéma über USB an. Unterstützt wird die Audiofunktion `USB\VID_046D&PID_0A0F&MI_00`. Die Anleitung gilt für x64. Andere Modelle und ARM64 sind nicht getestet.
-- Lade im Bereich **Releases** die Datei `ZCinema-Win11-v1.0.0-x64.zip` herunter. Entpacke sie in einen eigenen Ordner. Alternativ kannst du das Programm selbst kompilieren.
-- Die EXE ist **nicht digital signiert**. Vergleiche ihre SHA-256-Prüfsumme mit [SHA256SUMS.txt](SHA256SUMS.txt). Bei Abweichungen nicht starten. Schalte keine Schutzfunktionen aus, um das Programm zu starten.
+- Lade unter **Releases → Assets** das Paket `ZCinema-Win11-v<VERSION>-x64.zip` herunter. Vergleiche die SHA-256-Prüfsumme des ZIPs mit der Datei `.zip.sha256` auf der Release-Seite. Entpacke das ZIP in einen eigenen Ordner. Vergleiche die Prüfsumme der EXE mit der Datei `SHA256SUMS.txt` aus demselben ZIP. Bei Abweichungen nicht starten.
+- **Version 1.0.0 ist unsigniert.** Für diese Version gelten die [ursprünglichen Prüfsummen](https://github.com/michaelgz77-dot/zcinema-windows11/blob/v1.0.0/SHA256SUMS.txt). Bei einem als signiert gekennzeichneten Release muss unter **Eigenschaften → Digitale Signaturen → Details** eine gültige Signatur der **SignPath Foundation** stehen. Fehlt sie oder ist sie ungültig, brich ab. Schalte keine Schutzfunktionen aus.
 - Öffne `ZCinema-Win11.exe` als normaler Benutzer. Klicke auf **Still prüfen**. Der Test sendet stumme Audiodaten nur an die Z-Cinéma.
 
 | Anzeige | Nächster Schritt |
@@ -45,7 +45,7 @@ Schließe das Programm und lösche den entpackten Programmordner. Die Treiberzuo
 
 ## Quellcode und Tests
 
-[GitHub Actions](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) kompiliert den Quellcode in einem neuen Ordner und führt die Offline-Tests aus. Die unsignierten Testpakete enthalten ihre eigene Prüfsumme. Die EXE und die Prüfsumme im Stammverzeichnis gehören zum ursprünglichen Download von Version 1.0.0. Die [Code signing policy](CODE_SIGNING.md) beschreibt die Freigabe und den Datenschutz.
+[GitHub Actions](https://github.com/michaelgz77-dot/zcinema-windows11/actions/workflows/windows.yml) kompiliert den Quellcode in einem neuen Ordner und führt die Offline-Tests aus. Die unsignierten Testpakete enthalten ihre eigene Prüfsumme. Verwende für den normalen Betrieb das ZIP unter **Releases**. Die [Code signing policy](CODE_SIGNING.md) beschreibt die Freigabe und den Datenschutz. Die [Anleitung für Veröffentlichungen](https://github.com/michaelgz77-dot/zcinema-windows11/blob/main/RELEASE.md) erklärt den Probelauf und die Signierung.
 
 `build.cmd` verwendet den mit Windows installierten .NET-Framework-Compiler für x64. Die lokale EXE wird dabei überschrieben. Kompiliere in einer separaten Kopie, wenn du die heruntergeladene Datei behalten möchtest. Ein eigener Build kann eine andere Prüfsumme haben.
 

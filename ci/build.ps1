@@ -1,12 +1,13 @@
 param(
     [Parameter(Mandatory)]
-    [string] $OutputDirectory
+    [string] $OutputDirectory,
+    [string] $ExpectedVersion
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-# Only copy build inputs. Never package the prebuilt v1.0.0 EXE from the repository.
+# Build from source in a fresh directory, without using any previous binaries.
 $work = (New-Item -ItemType Directory -Path $OutputDirectory).FullName
 foreach ($item in 'src', 'tests', 'build.cmd') {
     Copy-Item -LiteralPath (Join-Path $root $item) -Destination $work -Recurse
@@ -27,6 +28,12 @@ if ($metadata.ProductName -ne 'ZCinema-Win11' -or
 if ($env:GITHUB_REF_TYPE -eq 'tag' -and
     $env:GITHUB_REF_NAME -ne ('v' + ([version]$metadata.FileVersion).ToString(3))) {
     throw 'The release tag does not match the executable version'
+}
+if ($ExpectedVersion -and $metadata.FileVersion -cne "$ExpectedVersion.0") {
+    throw "Expected $ExpectedVersion.0, got $($metadata.FileVersion)"
+}
+if ((Get-AuthenticodeSignature -LiteralPath $exe.FullName).Status -ne 'NotSigned') {
+    throw 'Expected an unsigned compiler output'
 }
 
 $package = (New-Item -ItemType Directory -Path (Join-Path $work 'package')).FullName
